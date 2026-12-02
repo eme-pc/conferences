@@ -1,11 +1,295 @@
-@import 'tailwindcss';
+@import 'bootstrap/dist/css/bootstrap.min.css';
 
-@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
-@source '../../storage/framework/views/*.php';
-@source '../**/*.blade.php';
-@source '../**/*.js';
+:root {
+    --ink: #203328;
+    --muted: #526457;
+    --accent: #335942;
+    --accent-dark: #244834;
+    --paper: #f5f7f1;
+    --line: #d3ddce;
+    --tint: #e8efe2;
+    --bs-body-color: var(--ink);
+    --bs-body-bg: var(--paper);
+    --bs-body-font-family: system-ui, sans-serif;
+    --bs-link-color: var(--accent);
+    --bs-link-hover-color: var(--accent-dark);
+}
 
-@theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+.site-header {
+    background: #fff;
+    border-bottom: 1px solid var(--line);
+}
+
+.header-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 4.5rem;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+    color: var(--ink);
+    font-size: 1.075rem;
+    font-weight: 750;
+    text-decoration: none;
+}
+
+.brand-mark {
+    position: relative;
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: .45rem;
+    background: var(--accent);
+}
+
+.brand-mark::before {
+    position: absolute;
+    inset: .4rem;
+    border: 1px solid #fff;
+    border-top: 3px solid #fff;
+    border-radius: .15rem;
+    content: '';
+}
+
+.skip-link {
+    position: absolute;
+    z-index: 3;
+    padding: .5rem 1rem;
+    background: #fff;
+}
+
+.page-content {
+    max-width: 62rem;
+    padding-top: clamp(2rem, 6vw, 4.5rem);
+    padding-bottom: 4rem;
+}
+
+h1 {
+    margin-bottom: .75rem;
+    font-family: Georgia, serif;
+    font-size: clamp(2rem, 5.5vw, 3.75rem);
+    font-weight: 400;
+    letter-spacing: -.042em;
+    overflow-wrap: anywhere;
+}
+
+h2 {
+    font-size: 1.2rem;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.directory-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+    padding: clamp(1.5rem, 5vw, 3.5rem);
+    border-radius: 1.1rem;
+    background: #233e2e;
+    color: #fff;
+}
+
+.directory-header p {
+    margin: 0;
+    color: #dce8da;
+}
+
+.directory-header .btn-primary {
+    --bs-btn-color: #203328;
+    --bs-btn-bg: #dce8da;
+    --bs-btn-border-color: #dce8da;
+    --bs-btn-hover-color: #203328;
+    --bs-btn-hover-bg: #f2f7ef;
+    --bs-btn-hover-border-color: #f2f7ef;
+    --bs-btn-active-color: #203328;
+    --bs-btn-active-bg: #f2f7ef;
+    --bs-btn-active-border-color: #f2f7ef;
+}
+
+.surface {
+    border: 1px solid var(--line);
+    border-radius: .9rem;
+    background: #fff;
+}
+
+.conference-list {
+    display: grid;
+    gap: .75rem;
+}
+
+.conference-row {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1rem;
+}
+
+.date-tile {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    width: 4.75rem;
+    min-height: 4.75rem;
+    border-radius: .6rem;
+    background: var(--tint);
+    color: var(--accent-dark);
+    line-height: 1.15;
+}
+
+.date-month,
+.date-year {
+    font-size: .8125rem;
+}
+
+.date-month {
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+.date-day {
+    font-size: 1.55rem;
+    font-weight: 750;
+}
+
+.conference-summary h2 {
+    margin-bottom: .35rem;
+}
+
+.conference-summary p {
+    margin: 0;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+.conference-actions,
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.form-actions {
+    margin-top: 1.5rem;
+}
+
+.empty-state,
+.detail-panel,
+.form-panel {
+    padding: clamp(1.25rem, 5vw, 2.75rem);
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 1rem;
+    text-underline-offset: .2em;
+}
+
+.form-panel {
+    max-width: 43rem;
+}
+
+.form-panel h1,
+.detail-panel h1 {
+    font-size: clamp(1.875rem, 5vw, 3rem);
+    margin-bottom: 1.5rem;
+}
+
+.login-panel {
+    max-width: 33rem;
+}
+
+.conference-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1.25rem;
+    padding: 1.25rem;
+    border-radius: .65rem;
+    background: var(--tint);
+}
+
+.conference-facts dt {
+    margin-bottom: .25rem;
+    color: var(--muted);
+    font-size: .9rem;
+}
+
+.conference-facts dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.conference-description {
+    max-width: 68ch;
+    margin-bottom: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.form-label {
+    font-weight: 650;
+}
+
+.form-control,
+.modal-content {
+    --bs-body-bg: #fff;
+}
+
+.form-control:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 .2rem rgb(51 89 66 / 20%);
+}
+
+.btn {
+    --bs-btn-border-radius: .45rem;
+    --bs-btn-font-weight: 600;
+    --bs-btn-padding-x: .95rem;
+    --bs-btn-padding-y: .5rem;
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--accent);
+    --bs-btn-border-color: var(--accent);
+    --bs-btn-hover-bg: var(--accent-dark);
+    --bs-btn-hover-border-color: var(--accent-dark);
+    --bs-btn-active-bg: var(--accent-dark);
+    --bs-btn-active-border-color: var(--accent-dark);
+}
+
+.btn-outline-secondary {
+    --bs-btn-color: var(--accent-dark);
+    --bs-btn-border-color: #829486;
+    --bs-btn-hover-bg: var(--accent-dark);
+    --bs-btn-hover-border-color: var(--accent-dark);
+    --bs-btn-active-bg: var(--accent-dark);
+    --bs-btn-active-border-color: var(--accent-dark);
+}
+
+:focus-visible {
+    outline: 2px solid #a34a24;
+    outline-offset: 3px;
+}
+
+@media (max-width: 767.98px) {
+    .conference-row {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: .85rem;
+    }
+
+    .conference-actions {
+        grid-column: 2;
+    }
+}
+
+@media (max-width: 399.98px) {
+    .conference-actions {
+        grid-column: 1 / -1;
+    }
 }
