@@ -3,6 +3,11 @@
 use App\Models\User;
 
 return [
+    'administrator' => [
+        'email' => env('ADMIN_EMAIL'),
+        'password' => env('ADMIN_PASSWORD'),
+    ],
+
 
     /*
     |--------------------------------------------------------------------------
