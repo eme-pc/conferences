@@ -43,4 +43,4 @@ Testai tikrina svečių prieigą, autentifikaciją, konferencijų kūrimą, reda
 
 ## Pateikimas
 
-Projekto istorijoje yra pagrindinė šaka `main` ir projekto šaka `feature/conference-management`. ZIP archyve esantis `.git` katalogas išsaugo abi šakas ir visus pakeitimų įrašus. Į savo Git saugyklą įkelkite abi šakas ir pateikite jos nuorodą bei projekto ZIP archyvą „Moodle“.
+Projekto istorijoje yra pagrindinė šaka `main` ir projekto šaka `feature/conference-management`. ZIP archyve esantis `.git` katalogas išsaugo abi šakas ir visus pakeitimų įrašus.
